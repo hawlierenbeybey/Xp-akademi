@@ -31,3 +31,14 @@ def home():
 
 if __name__ == "__main__":
     app.run(debug=True)
+    git add .
+    from flask import Flask, jsonify
+import json
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    with open("data.json") as f:
+        data = json.load(f)
+    return jsonify(data)
